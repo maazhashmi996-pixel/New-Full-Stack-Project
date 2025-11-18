@@ -2,24 +2,53 @@
 import React, { memo } from "react";
 import { motion } from "framer-motion";
 
-const Card = memo(({ service }) => {
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.08, duration: 1, ease: "easeOut" },
+  }),
+};
+
+const Card = memo(({ service, index }) => {
   return (
     <motion.div
-      whileHover={{
-        scale: 1.03,
-        borderColor: "#3B82F6", // Tailwind blue-500 on hover
-      }}
-      className="bg-white min-h-[190px] rounded-2xl border-2 border-gray-300 p-6 flex items-start gap-5 transition-all duration-300 cursor-pointer"
+      custom={index}
+      variants={cardVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      className="relative group overflow-hidden rounded-2xl border-2 border-gray-300 cursor-pointer transition-all duration-300"
     >
-      <div
-        className={`w-16 h-16 ${service.bg} rounded-xl flex items-center justify-center`}
-      >
-        {service.icon}
-      </div>
-      <div className="flex flex-col">
-        <h3 className="text-xl font-bold text-gray-900">{service.title}</h3>
-        <p className="text-gray-700 text-lg urdu">{service.urdu}</p>
-        <p className="text-gray-500 text-sm mt-2">{service.desc}</p>
+      {/* Hover Gradient Sweep */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+
+      <div className="relative z-10 p-4 sm:p-5 md:p-6 flex items-start gap-4 sm:gap-5 md:gap-6 min-h-[190px]">
+        {/* Icon BG */}
+        <div
+          className={`flex-shrink-0 flex items-center justify-center rounded-xl p-3 sm:p-4 md:p-4 
+            ${service.bg} transition-all duration-300 group-hover:bg-white/10`}
+        >
+          <div className="text-lg sm:text-xl md:text-2xl group-hover:text-white transition duration-300">
+            {service.icon}
+          </div>
+        </div>
+
+        {/* TEXT AREA */}
+        <div className="flex-1 flex flex-col">
+          <h3 className="text-lg sm:text-xl md:text-xl font-bold text-gray-900 group-hover:text-white transition duration-300">
+            {service.title}
+          </h3>
+
+          <p className="text-gray-700 text-sm sm:text-base md:text-lg urdu group-hover:text-green-400 transition duration-300">
+            {service.urdu}
+          </p>
+
+          <p className="text-gray-500 text-xs sm:text-sm md:text-sm mt-1 sm:mt-2 md:mt-2 group-hover:text-gray-300 transition duration-300">
+            {service.desc}
+          </p>
+        </div>
       </div>
     </motion.div>
   );
@@ -35,9 +64,9 @@ const Cards = () => {
       icon: (
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="30"
-          height="30"
-          viewBox="0 0 24 24"
+          width="25"
+          height="25"
+          // viewBox="0 0 24 24"
           fill="none"
           stroke="#fff"
           strokeWidth="2"
@@ -56,8 +85,8 @@ const Cards = () => {
       icon: (
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="30"
-          height="30"
+          width="25"
+          height="25"
           viewBox="0 0 24 24"
           fill="none"
           stroke="#fff"
@@ -105,10 +134,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-file-text-icon lucide-file-text"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-file-text-icon lucide-file-text"
         >
           <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
           <path d="M14 2v5a1 1 0 0 0 1 1h5" />
@@ -131,10 +160,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-gift-icon lucide-gift"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-gift-icon lucide-gift"
         >
           <rect x="3" y="8" width="18" height="4" rx="1" />
           <path d="M12 8v13" />
@@ -156,10 +185,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-gift-icon lucide-gift"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-gift-icon lucide-gift"
         >
           <rect x="3" y="8" width="18" height="4" rx="1" />
           <path d="M12 8v13" />
@@ -203,10 +232,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-cake-icon lucide-cake"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-cake-icon lucide-cake"
         >
           <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
           <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
@@ -233,10 +262,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-utensils-icon lucide-utensils"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-utensils-icon lucide-utensils"
         >
           <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
           <path d="M7 2v20" />
@@ -257,10 +286,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-shirt-icon lucide-shirt"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-shirt-icon lucide-shirt"
         >
           <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
         </svg>
@@ -279,10 +308,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-house-icon lucide-house"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-house-icon lucide-house"
         >
           <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
           <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -302,10 +331,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-hammer-icon lucide-hammer"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-hammer-icon lucide-hammer"
         >
           <path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" />
           <path d="m18 15 4-4" />
@@ -326,10 +355,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-paw-print-icon lucide-paw-print"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-paw-print-icon lucide-paw-print"
         >
           <circle cx="11" cy="4" r="2" />
           <circle cx="18" cy="8" r="2" />
@@ -351,10 +380,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-baby-icon lucide-baby"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-baby-icon lucide-baby"
         >
           <path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" />
           <path d="M15 12h.01" />
@@ -376,10 +405,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-sparkles-icon lucide-sparkles"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-sparkles-icon lucide-sparkles"
         >
           <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
           <path d="M20 2v4" />
@@ -401,10 +430,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-briefcase-icon lucide-briefcase"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-briefcase-icon lucide-briefcase"
         >
           <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
           <rect width="20" height="14" x="2" y="6" rx="2" />
@@ -427,7 +456,7 @@ const Cards = () => {
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          class="lucide lucide-settings-icon lucide-settings"
+          className="lucide lucide-settings-icon lucide-settings"
         >
           <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
           <circle cx="12" cy="12" r="3" />
@@ -447,10 +476,10 @@ const Cards = () => {
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="lucide lucide-message-square-icon lucide-message-square"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-message-square-icon lucide-message-square"
         >
           <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
         </svg>
@@ -461,18 +490,19 @@ const Cards = () => {
   return (
     <section className="text-gray-700 body-font">
       <div className="container mx-auto px-15 py-16">
-        <div className="text-center mb-12">
+        <div className="text-center  mb-12">
           <h1 className="text-4xl font-bold text-black">
             What Can We Deliver?
           </h1>
-          <h2 className="text-xl text-gray-600 mt-3">
+          <h2 className="text-xl font-semibold text-green-500 mt-3">
             ہم کیا ڈیلیور کر سکتے ہیں؟
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
           {services.map((s, i) => (
-            <Card key={i} service={s} />
+            <Card key={i} service={s} index={i} />
           ))}
         </div>
       </div>
