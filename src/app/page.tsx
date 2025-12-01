@@ -1,22 +1,27 @@
-import React from 'react'
-import Hero from './components/HeroSection'
-import Cards from './components/Cards'
-import Works from './components/Works'
-import Choose from './components/Choose'
-import Form from './components/Form'
-import Footer from './components/Footer'
+"use client";
+import React from "react";
+import dynamic from "next/dynamic";
+import Hero from "@/components/Hero";
+import Services from "@/components/Service";
+import Work from "@/components/Work";
+import WhyChoose from "@/components/Choose";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import BottomNavbar from "@/components/ButtomNavbar";
 
-const page = () => {
+const Form = dynamic(() => import("@/components/Form"), { ssr: false });
+
+export default function HomePage() {
   return (
-    <div>
-        <Hero />
-        <Cards />
-        <Works />
-        <Choose />
-        <Form />
-        <Footer />
-    </div>
-  )
+    <>
+      <Navbar />
+      <Hero />
+      <Services />
+      <Work />
+      <WhyChoose />
+      <Form />
+      <Footer />
+      <BottomNavbar />
+    </>
+  );
 }
-
-export default page
