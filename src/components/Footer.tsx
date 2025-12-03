@@ -57,7 +57,7 @@ const Footer = () => {
               Order Now
             </Link>
             <Link
-              href="https://wa.me/923117016894?"
+              href="https://wa.me/923211249811?"
               target="_blank"
               className="hover:text-white cursor-pointer"
             >
@@ -70,15 +70,15 @@ const Footer = () => {
           <h2 className="text-xl font-bold mb-4">Contact Us</h2>
           <div className="space-y-10 text-gray-300">
             <Link
-              href="https://wa.me/+923117016894"
+              href="https://wa.me/+923211249811"
               target="_blank"
               className="hover:text-white"
             >
-              <p className="mb-2">WhatsApp: +923117016894</p>
+              <p className="mb-2">WhatsApp: +923211249811</p>
             </Link>
 
             <Link href="tel:+923117016894" className="hover:text-white">
-              <p className="mb-2">Phone: +923117016894</p>
+              <p className="mb-2">Phone: +923211249811</p>
             </Link>
 
             <Link
@@ -101,7 +101,7 @@ const Footer = () => {
             </Link>
 
             <Link
-              href="https://wa.me/+923117016894"
+              href="https://wa.me/923211249811"
               target="_blank"
               className="hover:text-white"
             >

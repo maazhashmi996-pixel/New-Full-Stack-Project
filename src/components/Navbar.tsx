@@ -21,13 +21,13 @@ function Navbar() {
     { name: "Services", href: "#services", icon: FaCogs },
     {
       name: "Become Rider",
-      href: "https://wa.me/923117016894?",
+      href: "https://wa.me/923211249811?",
       icon: FaMotorcycle
     },
 
     {
       name: "Register Your Store",
-      href: "https://wa.me/923117016894?",
+      href: "https://wa.me/923211249811?",
       icon: FaStore
     },
     { name: "Order Now", href: "#order", icon: FaShoppingCart },
