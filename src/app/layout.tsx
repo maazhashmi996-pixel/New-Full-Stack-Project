@@ -116,9 +116,9 @@ export default function RootLayout({
         />
 
         {/* Explicit Favicon Tags (Fixes browser issue) */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        {/* <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="shortcut icon" href="/favicon.ico" /> */}
       </head>
 
       <body
