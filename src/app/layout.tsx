@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "HukamExpress — Pakistan’s On-Demand Delivery Service",
+    default: "HukamExpress: Your On-Demand Delivery Solution",
     template: "%s | HukamExpress",
   },
   description:
-    "Order anything and get it delivered fast across Pakistan. No app needed — food, groceries, medicine, emergency supplies, parcels, and more.",
+    "Order Anything. Get It Fast. No App Required.HukamExpress is Pakistan's most convenient on-demand delivery service, bringing everything you need straight to your doorstep. No complicated app downloads, no confusing interfaces—just simple, fast ordering through our website and WhatsApp.Whether it's an urgent medical need, a last-minute meal, or everyday groceries, we handle it. One command. One click. One message. Your delivery, our responsibility.",
 
   keywords: [
     "HukamExpress",
