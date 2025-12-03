@@ -69,9 +69,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "HukamExpress — Your On-Demand Delivery Solution",
+    title: "HukamExpress: Your On-Demand Delivery Solution",
     description:
-      "Order anything across Pakistan with fast delivery. No app required.",
+      "Order Anything. Get It Fast. No App Required.HukamExpress is Pakistan's most convenient on-demand delivery service, bringing everything you need straight to your doorstep. No complicated app downloads, no confusing interfaces—just simple, fast ordering through our website and WhatsApp.Whether it's an urgent medical need, a last-minute meal, or everyday groceries, we handle it. One command. One click. One message. Your delivery, our responsibility.",
     images: ["/og-image.jpg"],
     creator: "@hukamexpress",
   },
