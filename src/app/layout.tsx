@@ -69,10 +69,28 @@ export const metadata: Metadata = {
 
   // ---------- ICON FIX (Only favicon.ico Required) ----------
   icons: {
-    icon: "/favicon.ico", // browser tab
+    icon: [
+      {
+        url: "/favicon.ico",
+        sizes: "32x32",
+        type: "image/x-icon",
+      },
+      {
+        url: "/favicon.ico",
+        sizes: "16x16",
+        type: "image/x-icon",
+      },
+    ],
     shortcut: "/favicon.ico",
-    apple: "/favicon.ico", // you said you ONLY have favicon — use same file
+    apple: [
+      {
+        url: "/favicon.ico",
+        sizes: "180x180",
+        type: "image/x-icon",
+      },
+    ],
   },
+
 
   robots: {
     index: true,
@@ -97,16 +115,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Optional font preload */}
-        <link
-          rel="preload"
-          href="/fonts/Geist.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
+        <link rel="icon" href="/favicon.ico" />
       </head>
-
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
       </body>
