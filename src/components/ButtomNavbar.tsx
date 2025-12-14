@@ -7,7 +7,7 @@ function BottomNavbar() {
   const navLinks = [
     { name: "Home", href: "#home", icon: FaHome },
     { name: "Order Now", href: "#order", icon: FaShoppingCart },
-    { name: "WhatsApp", href: "https://wa.me/923117016894?", icon: FaWhatsapp },
+    { name: "WhatsApp", href: "https://wa.me/+923211249811?", icon: FaWhatsapp },
   ];
 
   const handleLinkClick = (linkName: string) => {
@@ -26,7 +26,7 @@ function BottomNavbar() {
               {navLinks.map((link) => {
                 const IconComponent = link.icon;
                 const isWhatsApp = link.name === "WhatsApp";
-                
+
                 return (
                   <a
                     key={link.name}
@@ -34,11 +34,10 @@ function BottomNavbar() {
                     target={isWhatsApp ? "_blank" : undefined}
                     rel={isWhatsApp ? "noopener noreferrer" : undefined}
                     onClick={() => handleLinkClick(link.name)}
-                    className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all duration-200 ${
-                      !isWhatsApp && activeLink === link.name 
-                        ? "text-blue-600 bg-blue-50 font-semibold" 
+                    className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all duration-200 ${!isWhatsApp && activeLink === link.name
+                        ? "text-blue-600 bg-blue-50 font-semibold"
                         : "text-gray-700 hover:text-blue-600 hover:bg-gray-50"
-                    }`}
+                      }`}
                   >
                     <IconComponent className="w-5 h-5" />
                     <span className="text-xs font-medium">{link.name}</span>
