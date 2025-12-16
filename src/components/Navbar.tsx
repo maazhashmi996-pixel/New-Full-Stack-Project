@@ -10,6 +10,7 @@ import {
   FaTimes,
 } from "react-icons/fa";
 import { FaMotorcycle, FaStore } from "react-icons/fa6";
+import { FaBlog } from "react-icons/fa";  // Import FaBlog Icon
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,15 +23,16 @@ function Navbar() {
     {
       name: "Become Rider",
       href: "https://wa.me/923211249811?",
-      icon: FaMotorcycle
+      icon: FaMotorcycle,
     },
-
+    { name: "Blog", href: "/Blog", icon: FaBlog }, // Add Blog Link here{ name: "Blog", href: "#blog", icon: FaBlog }, // Add Blog Link here
     {
       name: "Register Your Store",
       href: "https://wa.me/923211249811?",
-      icon: FaStore
+      icon: FaStore,
     },
     { name: "Order Now", href: "#order", icon: FaShoppingCart },
+
   ];
 
   // Close dropdown when clicking outside
